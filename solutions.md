@@ -1,11 +1,5 @@
 # Natural Number Game Solutions
 
-My solutions to the [Natural Number Game](https://adam.math.hhu.de/#/g/leanprover-community/nng4) (Lean 4).
-
-**Progress:** Tutorial World ✓ · Addition World ✓ · Multiplication World ✓ · Implication World ✓
-
----
-
 ## Tutorial World
 
 ### Level 1
@@ -371,4 +365,205 @@ intro h
 repeat apply succ_inj at h
 apply zero_ne_succ at h
 exact h
+```
+
+---
+
+## Power World
+
+### Level 1
+
+```lean
+rw [pow_zero]
+rfl
+```
+
+### Level 2
+
+```lean
+rw [pow_succ]
+rw [mul_zero]
+rfl
+```
+
+### Level 3
+
+```lean
+rw [one_eq_succ_zero]
+rw [pow_succ]
+rw [pow_zero]
+rw [one_mul]
+rfl
+```
+
+### Level 4
+
+```lean
+induction m with h hd
+rw [pow_zero]
+rfl
+rw [pow_succ]
+rw [hd]
+rw [mul_one]
+rfl
+```
+
+### Level 5
+
+```lean
+rw [two_eq_succ_one]
+rw [pow_succ]
+rw [pow_one]
+rfl
+```
+
+### Level 6
+
+```lean
+induction m with h hd
+rw [zero_add]
+rw [pow_zero]
+rw [one_mul]
+rfl
+rw [succ_add]
+rw [pow_succ]
+rw [hd]
+rw [pow_succ]
+rw [mul_assoc]
+rw [mul_assoc]
+rw [mul_comm (a ^ n) a]
+rfl
+```
+
+### Level 7
+
+```lean
+induction n with h hd
+repeat rw [pow_zero]
+rw [mul_one]
+rfl
+repeat rw [pow_succ]
+rw [hd]
+rw [mul_assoc]
+rw [mul_assoc]
+rw [mul_comm (b ^ h) (a * b)]
+rw [mul_comm (b ^ h) b]
+rw [← mul_assoc]
+rw [← mul_assoc]
+rw [← mul_assoc]
+rw [← mul_assoc]
+rfl
+```
+
+### Level 8
+
+```lean
+induction n with h hd
+rw [pow_zero]
+rw [mul_zero]
+rw [pow_zero]
+rfl
+rw [mul_succ]
+rw [pow_add]
+rw [pow_succ]
+rw [hd]
+rfl
+```
+
+### Level 9
+
+```lean
+rw [pow_two]
+rw [mul_add]
+repeat rw [pow_two]
+repeat rw [add_mul]
+rw [two_mul]
+rw [add_mul]
+rw [mul_comm b a]
+rw [add_comm (a * b) (b * b)]
+rw [← add_assoc]
+rw [← add_assoc]
+rw [add_assoc (a * a) (a * b) (b * b)]
+rw [add_comm (a * b) (b * b)]
+rw [← add_assoc]
+rfl
+```
+
+### Level 10
+
+Fermat's Last Theorem. Not solvable with the game's tools, so skipped.
+
+---
+
+## Algorithm World
+
+### Level 1
+
+```lean
+repeat rw [← add_assoc]
+rw [add_comm a b]
+rfl
+```
+
+### Level 2
+
+```lean
+rw [add_assoc]
+rw [add_assoc]
+rw [add_comm b (c + d)]
+rw [← add_assoc]
+rw [← add_assoc]
+rw [← add_assoc]
+rfl
+```
+
+### Level 3
+
+```lean
+simp [add_left_comm, add_comm]
+```
+
+### Level 4
+
+```lean
+simp_add
+```
+
+### Level 5
+
+```lean
+rw [← pred_succ a]
+rw [← pred_succ b]
+rw [h]
+rfl
+```
+
+### Level 6
+
+```lean
+intro h
+rw [← is_zero_succ a]
+rw [h]
+rw [MyNat.is_zero.eq_def]
+trivial
+```
+
+### Level 7
+
+```lean
+contrapose h
+apply succ_inj at h
+trivial
+```
+
+### Level 8
+
+```lean
+decide
+```
+
+### Level 9
+
+```lean
+decide
 ```
